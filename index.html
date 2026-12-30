@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1424">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ARCHIV OS">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ARCHIV OS</title>
+<style>
+:root{color-scheme:dark;--line:#ffffff20;--muted:#aebdd2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f5f8ff;background:radial-gradient(ellipse at 15% 10%,#234c7b 0,transparent 40%),radial-gradient(ellipse at 90% 85%,#3a2a6c 0,transparent 38%),linear-gradient(145deg,#091321,#14233a);overflow:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer}.desktop{min-height:100svh;padding:calc(env(safe-area-inset-top) + 14px) 20px calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:13px;letter-spacing:3px;font-weight:850}.clock{text-align:right;font-size:15px;font-weight:650}.date{font-size:10px;color:var(--muted);font-weight:400}
+.hero{margin:13vh 0 32px}.eyebrow{font-size:10px;letter-spacing:2.5px;color:#9bcaff}.hero h1{font-size:clamp(42px,12vw,62px);line-height:.96;letter-spacing:-2.8px;margin:12px 0}.hero p{color:#b9c9df;font-size:14px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 12px;max-width:430px}.app{display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent}.ico{height:59px;width:59px;border-radius:19px;border:1px solid var(--line);display:grid;place-items:center;font-size:25px;background:linear-gradient(145deg,#ffffff30,#ffffff09);box-shadow:0 9px 25px #0004;backdrop-filter:blur(16px)}.app span:last-child{font-size:11px;color:#e6efff}
+.dock{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,420px);display:flex;justify-content:space-around;padding:10px;border:1px solid var(--line);border-radius:24px;background:#15243bd9;backdrop-filter:blur(24px);box-shadow:0 15px 40px #0006}.dock button{height:48px;width:52px;border-radius:15px;background:#ffffff12;font-size:22px}
+.panel{display:none;position:fixed;inset:calc(env(safe-area-inset-top) + 12px) 10px calc(env(safe-area-inset-bottom) + 84px);padding:18px;border-radius:24px;border:1px solid var(--line);background:#101c30f5;box-shadow:0 20px 60px #0009;overflow:auto}.panel.open{display:block;animation:appear .18s ease-out}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.panelhead h2{font-size:22px;margin:0}.close{height:36px;width:36px;border-radius:12px;background:#ffffff18;font-size:18px}.tile{padding:15px;border:1px solid var(--line);border-radius:15px;background:#ffffff0b;margin:10px 0}.tile small{display:block;color:var(--muted);margin-top:5px}.action{padding:12px 15px;border-radius:13px;background:#367fd2;color:white;font-weight:650}.field{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#ffffff12;color:white;font:inherit}.note{height:40vh;resize:vertical}.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.install{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 55px);z-index:2;padding:9px 12px;border-radius:13px;background:#ffffff16;border:1px solid var(--line);font-size:11px;backdrop-filter:blur(14px)}
+</style>
+</head>
+<body>
+<main class="desktop">
+<header class="top"><div class="brand">✦ ARCHIV <span style="color:#7ab8ff">OS</span></div><div class="clock"><div id="time">--:--</div><div class="date" id="date"></div></div></header>
+<section class="hero"><div class="eyebrow">MOBILE EDITION · VERSION 1.2</div><h1>Welcome<br>to ARCHIV.</h1><p>Твій простір. Твоя система.</p></section>
+<section class="grid">
+<button class="app" onclick="openPanel('files')"><span class="ico">📁</span><span>Files</span></button>
+<button class="app" onclick="openPanel('settings')"><span class="ico">⚙️</span><span>Settings</span></button>
+<button class="app" onclick="openPanel('browser')"><span class="ico">🌐</span><span>Browser</span></button>
+<button class="app" onclick="openPanel('notes')"><span class="ico">📝</span><span>Notes</span></button>
+<button class="app" onclick="openPanel('store')"><span class="ico">▦</span><span>Store</span></button>
+<button class="app" onclick="openPanel('about')"><span class="ico">◈</span><span>About</span></button>
+</section>
+</main>
+<button class="install" id="installHelp" onclick="showInstall()">＋ На головний екран</button>
+<nav class="dock"><button onclick="openPanel('files')">📁</button><button onclick="openPanel('browser')">🌐</button><button onclick="openPanel('notes')">📝</button><button onclick="openPanel('settings')">⚙️</button></nav>
+<section class="panel" id="panel"><div class="panelhead"><h2 id="panelTitle">ARCHIV</h2><button class="close" onclick="closePanel()">✕</button></div><div id="panelBody"></div></section>
+<script>
+const panel=document.getElementById('panel'),panelTitle=document.getElementById('panelTitle'),panelBody=document.getElementById('panelBody');
+function openPanel(which){
+ const data={
+ files:['Archiv Files','<div class="tile"><b>📂 Файловий простір</b><small>У цій версії можна переглядати та відкривати локальні файли через браузерні можливості.</small></div><button class="action" onclick="pickFile()">Обрати файл</button><input id="filePick" type="file" multiple hidden onchange="showFiles(this)"> <div id="fileList"></div>'],
+ settings:['Settings','<div class="tile"><b>Оформлення</b><small>ARCHIV Dark · Blue Glass</small></div><div class="tile"><b>Мова</b><small>Українська</small></div><div class="tile"><b>Про приватність</b><small>Нотатки та налаштування зберігаються локально у браузері.</small></div>'],
+ browser:['Archiv Browser','<p class="hint">Введи адресу сайту. Він відкриється в новій вкладці браузера.</p><input class="field" id="url" placeholder="https://example.com"><br><br><button class="action" onclick="go()">Відкрити сайт ↗</button>'],
+ notes:['Archiv Notes','<p class="hint">Нотатки автоматично зберігаються на цьому пристрої.</p><textarea class="field note" id="note" placeholder="Напиши свою нотатку..."></textarea>'],
+ store:['ARCHIV Store','<div class="tile"><b>🌤 ARCHIV Weather</b><small>Заплановано для наступної версії</small></div><div class="tile"><b>🎵 ARCHIV Music</b><small>Заплановано для наступної версії</small></div><div class="tile"><b>🖼 ARCHIV Gallery</b><small>Заплановано для наступної версії</small></div>'],
+ about:['About ARCHIV OS','<div class="tile"><b>ARCHIV OS 1.2</b><small>Mobile Web Edition · Build 012</small></div><div class="tile"><b>ARCHIV Studio</b><small>Independent software project</small></div><p class="hint">Це вебзастосунок, який працює поверх iOS. Він не замінює операційну систему iPhone.</p>']
+ };
+ panelTitle.textContent=data[which][0];panelBody.innerHTML=data[which][1];panel.classList.add('open');
+ if(which==='notes'){const n=document.getElementById('note');n.value=localStorage.getItem('archiv-note')||'';n.addEventListener('input',()=>localStorage.setItem('archiv-note',n.value))}
+}
+function closePanel(){panel.classList.remove('open')}
+function pickFile(){document.getElementById('filePick').click()}
+function showFiles(input){document.getElementById('fileList').innerHTML=[...input.files].map(f=>'<div class="tile">📄 '+f.name+'<small>'+Math.round(f.size/1024)+' KB</small></div>').join('')}
+function go(){let v=document.getElementById('url').value.trim();if(!v)return;if(!/^https?:\/\//i.test(v))v='https://'+v;window.open(v,'_blank','noopener')}
+function showInstall(){alert('Щоб додати ARCHIV OS на головний екран iPhone: відкрий цю сторінку в Safari → натисни «Поділитися» → «На початковий екран» → «Додати».')}
+function tick(){const d=new Date();document.getElementById('time').textContent=d.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});document.getElementById('date').textContent=d.toLocaleDateString('uk-UA',{weekday:'short',day:'numeric',month:'long'})}
+tick();setInterval(tick,30000);
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
