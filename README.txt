@@ -1,16 +1,21 @@
-ARCHIV OS 1.2 — PWA package
+ARCHIV OS 2.0 — PWA package
 
-Це вебзастосунок (PWA), який можна додати на початковий екран iPhone після розміщення на HTTPS-хостингу.
+Files:
+- index.html: desktop-style web interface
+- manifest.webmanifest: PWA metadata
+- sw.js: offline cache
+- icon-192.png and icon-512.png: app icons
 
-Файли:
-- index.html — інтерфейс
-- manifest.webmanifest — параметри встановлення
-- sw.js — кешування для офлайн-запуску
-- icon-192.png / icon-512.png — іконки
+Deployment:
+Upload all files from this folder to the ROOT of your GitHub Pages repository.
+Keep filenames unchanged. After deployment, open the HTTPS Pages URL in Safari and use Share > Add to Home Screen.
 
-Важливо:
-1. iPhone встановлює PWA через Safari, а не через локальний HTML-файл.
-2. Потрібно завантажити всі файли цієї папки на статичний HTTPS-хостинг.
-3. Відкрити отримане HTTPS-посилання у Safari.
-4. Натиснути Поділитися → На початковий екран → Додати.
-5. Кнопка «На головний екран» у самій програмі показує інструкцію; iOS не дозволяє вебсторінці примусово встановити себе.
+Features:
+- Chrome-style browser panel (some websites block embedding; use Open in Safari)
+- File manager for files explicitly selected by the user
+- Task Manager with a simulated RAM slider
+- Notes saved in browser local storage
+- Demo terminal, settings, and app dock
+
+Important limitations:
+This is a web app running inside iOS. The RAM slider is a visual simulation only; it does not allocate or control the iPhone's physical RAM. The file manager can only access files the user selects. The app cannot replace iOS or run arbitrary native system commands.
