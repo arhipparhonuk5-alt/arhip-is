@@ -1,21 +1,20 @@
-ARCHIV OS 2.0 — PWA package
+ARCHIV OS ULTRA 1.0
 
-Files:
-- index.html: desktop-style web interface
-- manifest.webmanifest: PWA metadata
-- sw.js: offline cache
-- icon-192.png and icon-512.png: app icons
+ВСТАНОВЛЕННЯ НА GITHUB PAGES
+1. Розпакуйте ZIP.
+2. Завантажте ВСІ файли з цієї папки безпосередньо в корінь репозиторію GitHub (не сам ZIP).
+3. Якщо GitHub запитає про заміну index.html, manifest.webmanifest або sw.js — підтвердіть.
+4. Натисніть Commit changes та дочекайтеся Pages: Deployed (completed).
+5. Відкрийте сайт у Safari. Якщо бачите стару версію, закрийте вкладку, зачекайте трохи й відкрийте знову.
+6. Safari → Поділитися → На початковий екран.
 
-Deployment:
-Upload all files from this folder to the ROOT of your GitHub Pages repository.
-Keep filenames unchanged. After deployment, open the HTTPS Pages URL in Safari and use Share > Add to Home Screen.
+ФУНКЦІЇ
+- Ярлики Google, YouTube, Chrome-сайт і каталог вебзастосунків.
+- ARCHIV Browser відкриває пошук і сайти в окремій вкладці.
+- Store додає ярлики вебсервісів на робочий стіл.
+- Файловий менеджер працює з файлами, які користувач сам вибрав.
+- Музичний програвач відтворює вибрані локальні аудіофайли.
+- Мініігри 2048 та кубик, нотатки, калькулятор, диспетчер.
 
-Features:
-- Chrome-style browser panel (some websites block embedding; use Open in Safari)
-- File manager for files explicitly selected by the user
-- Task Manager with a simulated RAM slider
-- Notes saved in browser local storage
-- Demo terminal, settings, and app dock
-
-Important limitations:
-This is a web app running inside iOS. The RAM slider is a visual simulation only; it does not allocate or control the iPhone's physical RAM. The file manager can only access files the user selects. The app cannot replace iOS or run arbitrary native system commands.
+ВАЖЛИВО
+Це вебзастосунок/PWA, а не заміна iOS. Він не встановлює нативні iPhone-програми, не керує фізичною RAM і не має доступу до всіх файлів пристрою. Деякі зовнішні сайти забороняють відкриття всередині iframe, тому запускаються в окремій вкладці.
